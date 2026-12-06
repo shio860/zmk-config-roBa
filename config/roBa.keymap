@@ -32,7 +32,7 @@
 
         compatible = "zmk,combos";
 
-        alttab {
+        alttab1 {
             timeout-ms = <50>;
             bindings = <&alt_tab>;
             key-positions = <12 13>;
@@ -40,10 +40,26 @@
             layers = <0 1>;
         };
 
-        mb2 {
+        alttab2 {
             timeout-ms = <50>;
-            bindings = <&mkp MB2>;
+            bindings = <&alt_tab>;
             key-positions = <18 19>;
+            slow-release;
+            layers = <0 1>;
+        };
+
+        kpq {
+            timeout-ms = <50>;
+            bindings = <&kp Q>;
+            key-positions = <0 1>;
+            layers = <0>;
+        };
+
+        dot {
+            timeout-ms = <50>;
+            bindings = <&kp KP_COMMA>;
+            key-positions = <22 23>;
+            layers = <1>;
         };
 
     };
@@ -92,7 +108,7 @@
             tap-ms = <20>;
         };
 
-        mmt: mouse_mt {
+        hwu: hold_while {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
@@ -100,8 +116,31 @@
             quick-tap-ms = <200>;
             bindings = <&kp>, <&kp>;
             hold-while-undecided;
+            display-name = "hold_while";
+        };
+
+        mmt: mouse_mt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <200>;
+            bindings = <&kp>, <&mkp>;
+            hold-while-undecided;
             display-name = "Mouse_mt";
         };
+
+        mlt: mouse_lt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <180>;
+            quick-tap-ms = <200>;
+            bindings = <&lt>, <&mkp>;
+            hold-while-undecided;
+            display-name = "Mouse_lt";
+        };
+
 
     };
 
@@ -110,30 +149,30 @@
 
         default_layer {
             bindings = <
-&kp Q       &kp W  &kp E             &kp R         &kp T                                      &kp Y           &kp U     &kp I      &kp  O        &kp P
-&kp A       &kp S  &mmt LS(LCTRL) D  &mmt LSHFT F  &mt LALT G        &mkp MB3     &none       &kp H           &mkp MB1  &lt 2 K    &mmt LCTRL L  &mmt LSHFT J
-&mt LGUI Z  &kp X  &kp C             &kp V         &kp B             &kp TAB      &none       &kp N           &kp M     &kp COMMA  &kp  DOT      &kp MINUS
-&l0_int5    &none  &none             &lt 1 BSPC    &mmt LCTRL SPACE  &lt 2 ENTER  &lt 1 DEL   &mmt LSHFT TAB                                     &l0_int4
+&kp TAB     &kp W  &kp E  &kp R         &kp T                                      &kp Y           &kp U     &kp I      &kp O    &kp P
+&kp A       &kp S  &kp D  &hwu LSHFT F  &mt LALT G        &none        &none       &kp H           &mkp MB1  &lt 2 K    &kp L    &hwu LSHFT J
+&mt LGUI Z  &kp X  &kp C  &kp V         &kp B             &none        &none       &kp N           &kp M     &kp COMMA  &kp DOT  &kp MINUS
+&l0_int5    &none  &none  &lt 1 BSPC    &whu LCTRL SPACE  &lt 2 ENTER  &mlt 2 MB3  &mmt LSHFT MB2                                &l0_int4
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
         layer_1 {
             bindings = <
-&kp KP_SLASH      &kp N7      &kp N8             &kp N9  &kp KP_ASTERISK                      &kp LS(N7)  &kp LS(N2)  &kp RBKT       &kp BSLH     &kp LS(MINUS)
-&mmt LCTRL N0     &kp N4      &mmt LS(LCTRL) N5  &kp N6  &kp KP_MINUS     &trans  &kp LS(N1)  &kp LS(N6)  &trans      &lt 2 LS(N8)   &kp LS(N9)   &kp SLASH
-&mt LGUI KP_DOT   &kp N1      &kp N2             &kp N3  &kp KP_PLUS      &trans  &kp LBRC    &kp SQT     &kp SEMI    &kp LS(COMMA)  &kp LS(DOT)  &kp LS(INT1)
-&trans            &kp KP_DOT  &trans             &trans  &trans           &trans  &trans      &trans                                              &trans
+&kp KP_SLASH  &kp N7  &kp N8  &kp N9  &kp KP_ASTERISK                      &kp LS(N7)  &kp LS(N2)  &kp RBKT       &kp BSLH     &kp LS(MINUS)
+&kp N0        &kp N4  &kp N5  &kp N6  &kp KP_MINUS     &trans  &kp LS(N1)  &kp LS(N6)  &trans      &lt 2 LS(N8)   &kp LS(N9)   &kp SLASH
+&kp KP_DOT    &kp N1  &kp N2  &kp N3  &kp KP_PLUS      &trans  &kp LBRC    &kp SQT     &kp SEMI    &kp LS(COMMA)  &kp LS(DOT)  &kp LS(INT1)
+&trans        &trans  &trans  &trans  &trans           &trans  &trans      &trans                                              &trans
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
         layer_2 {
             bindings = <
-&kp LA(F4)      &kp HOME   &kp UP    &kp END    &kp LA(UP)                        &none   &none   &none  &none      &none
-&mmt LSHFT DEL  &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(TAB)       &trans  &none   &none   &trans  &none  &kp LCTRL  &none
-&mt LGUI ESC    &kp PG_UP  &kp F2    &kp PG_DN  &kp LS(LG(LEFT))  &trans  &none   &none   &none   &none  &none      &none
-&trans          &trans     &trans    &trans     &trans            &trans  &trans  &trans                            &none
+&kp LA(F4)        &kp HOME   &kp UP         &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME         &kp UP         &kp END    &kp LA(F4)
+&hwu LSHFT LC(T)  &kp LEFT   &kp DOWN       &kp RIGHT  &kp LC(TAB)       &trans  &none   &kp LC(TAB)       &hwu LCTRL LEFT  &kp DOWN       &kp RIGHT  &hwu LSHFT LC(T)
+&mt LGUI LC(W)    &kp PG_UP  &hwu LCTRL F2  &kp PG_DN  &kp LS(LG(LEFT))  &trans  &none   &kp LS(LG(LEFT))  &kp PG_UP        &hwu LCTRL F2  &kp PG_DN  &mt LGUI LC(W) 
+&kp ESC           &trans     &trans         &trans     &trans            &trans  &trans  &trans                                                       &kp GRV
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
