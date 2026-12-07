@@ -124,7 +124,7 @@
             flavor = "balanced";
             tapping-term-ms = <180>;
             quick-tap-ms = <200>;
-            bindings = <&mo>, <&mkp>;
+            bindings = <&kp>, <&mkp>;
         };
 
 　　};
