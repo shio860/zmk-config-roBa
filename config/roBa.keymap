@@ -137,7 +137,6 @@
             tapping-term-ms = <180>;
             quick-tap-ms = <200>;
             bindings = <&lt>, <&mkp>;
-            hold-while-undecided;
             display-name = "Mouse_lt";
         };
 
@@ -149,30 +148,30 @@
 
         default_layer {
             bindings = <
-&kp TAB     &kp W  &kp E  &kp R         &kp T                                      &kp Y           &kp U     &kp I      &kp O    &kp P
-&kp A       &kp S  &kp D  &hwu LSHFT F  &mt LALT G        &none        &none       &kp H           &mkp MB1  &lt 2 K    &kp L    &hwu LSHFT J
-&mt LGUI Z  &kp X  &kp C  &kp V         &kp B             &none        &none       &kp N           &kp M     &kp COMMA  &kp DOT  &kp MINUS
-&l0_int5    &none  &none  &lt 1 BSPC    &whu LCTRL SPACE  &lt 2 ENTER  &mlt 2 MB3  &mmt LSHFT MB2                                &l0_int4
+&kp TAB       &kp W     &kp E         &kp R       &kp T                                      &kp Y           &kp U     &kp I      &kp O    &kp P
+&kp A         &kp S     &hwu LSHFT D  &kp F       &kp LALT G        &kp F1       &none       &kp H           &mkp MB1  &lt 2 K    &kp L    &kp J
+&kp Z         &kp X     &kp C         &kp V       &kp B             &kp F3       &none       &kp N           &kp M     &kp COMMA  &kp DOT  &kp MINUS
+&l0_int5      &kp LALT  &kp LGUI      &lt 1 BSPC  &whu LCTRL SPACE  &lt 2 ENTER  &mlt 2 MB3  &mmt LSHFT MB2                                &l0_int4
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
         layer_1 {
             bindings = <
-&kp KP_SLASH  &kp N7  &kp N8  &kp N9  &kp KP_ASTERISK                      &kp LS(N7)  &kp LS(N2)  &kp RBKT       &kp BSLH     &kp LS(MINUS)
-&kp N0        &kp N4  &kp N5  &kp N6  &kp KP_MINUS     &trans  &kp LS(N1)  &kp LS(N6)  &trans      &lt 2 LS(N8)   &kp LS(N9)   &kp SLASH
-&kp KP_DOT    &kp N1  &kp N2  &kp N3  &kp KP_PLUS      &trans  &kp LBRC    &kp SQT     &kp SEMI    &kp LS(COMMA)  &kp LS(DOT)  &kp LS(INT1)
-&trans        &trans  &trans  &trans  &trans           &trans  &trans      &trans                                              &trans
+&kp KP_SLASH  &kp N7  &kp N8         &kp N9  &kp KP_ASTERISK                  &kp LS(N7)  &kp LS(N2)  &kp RBKT       &kp BSLH     &kp LS(MINUS)
+&kp N0        &kp N4  &hwu LSHFT N5  &kp N6  &kp KP_MINUS     &trans  &trans  &kp LS(N6)  &trans      &lt 2 LS(N8)   &kp LS(N9)   &kp SLASH
+&kp KP_DOT    &kp N1  &kp N2         &kp N3  &kp KP_PLUS      &trans  &trans  &kp SQT     &kp SEMI    &kp LS(COMMA)  &kp LS(DOT)  &kp LS(INT1)
+&trans        &trans  &trans         &trans  &trans           &trans  &trans  &trans                                              &trans
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
         layer_2 {
             bindings = <
-&kp LA(F4)        &kp HOME   &kp UP         &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME         &kp UP         &kp END    &kp LA(F4)
-&hwu LSHFT LC(T)  &kp LEFT   &kp DOWN       &kp RIGHT  &kp LC(TAB)       &trans  &none   &kp LC(TAB)       &hwu LCTRL LEFT  &kp DOWN       &kp RIGHT  &hwu LSHFT LC(T)
-&mt LGUI LC(W)    &kp PG_UP  &hwu LCTRL F2  &kp PG_DN  &kp LS(LG(LEFT))  &trans  &none   &kp LS(LG(LEFT))  &kp PG_UP        &hwu LCTRL F2  &kp PG_DN  &mt LGUI LC(W) 
-&kp ESC           &trans     &trans         &trans     &trans            &trans  &trans  &trans                                                       &kp GRV
+&kp LA(F4)  &kp HOME   &kp UP    &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME   &kp UP    &kp END    &kp LA(F4)
+&kp LC(T)   &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(TAB)       &trans  &none   &kp LC(TAB)       &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(T)
+&kp LC(W)   &kp PG_UP  &kp F2    &kp PG_DN  &kp LS(LG(LEFT))  &trans  &none   &kp LS(LG(LEFT))  &kp PG_UP  &kp F2    &kp PG_DN  &kp LC(W) 
+&kp ESC     &trans     &trans    &trans     &trans            &trans  &trans  &trans                                            &kp GRV
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
