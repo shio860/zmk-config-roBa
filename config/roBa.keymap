@@ -171,7 +171,7 @@
 &kp LA(F4)  &kp HOME   &kp UP    &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME   &kp UP    &kp END    &kp LA(F4)
 &kp LC(T)   &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(TAB)       &trans  &none   &kp LC(TAB)       &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(T)
 &kp LC(W)   &kp PG_UP  &kp F2    &kp PG_DN  &kp LS(LG(LEFT))  &trans  &none   &kp LS(LG(LEFT))  &kp PG_UP  &kp F2    &kp PG_DN  &kp LC(W) 
-&kp ESC     &trans     &trans    &trans     &trans            &trans  &trans  &trans                                            &kp GRV
+&kp ESC     &trans     &trans    &trans     &trans            &trans  &trans  &trans                                            &kp GRAVE
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
