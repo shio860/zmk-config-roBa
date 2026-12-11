@@ -20,7 +20,7 @@
 
 &trackball {
 //    automouse-layer = <>;
-    scroll-layers = <2>;
+    scroll-layers = <3>;
 };
 
 / {
@@ -109,13 +109,13 @@
             tap-ms = <20>;
         };
 
-        lt_mkp: lt_mkp {
+        gmt: gmt {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <180>;
             quick-tap-ms = <200>;
-            bindings = <&mo>, <&mkp>;
+            bindings = <&kp>, <&kp>;
         };
 
         mt_mkp: mt_mkp {
@@ -134,30 +134,40 @@
 
         default_layer {
             bindings = <
-&kp TAB   &kp W     &kp E        &kp R       &kp T                                        &kp Y              &kp U     &kp I      &kp O    &kp P
-&kp A     &kp S     &mt LSHFT D  &kp F       &kp G            &kp F1       &kp F4         &kp H              &mkp MB1  &lt 2 K    &kp L    &kp J
-&kp Z     &kp X     &kp C        &kp V       &kp B            &kp F6       &kp F5         &kp N              &kp M     &kp COMMA  &kp DOT  &kp MINUS
-&l0_int5  &kp LALT  &kp LGUI     &lt 1 BSPC  &mt LCTRL SPACE  &lt 2 ENTER  &lt_mkp 2 MB3  &mt_mkp LSHFT MB2                                &l0_int4
+&kp TAB      &kp W   &kp E        &kp R       &kp T                                      &kp Y              &kp U     &kp I      &kp O    &kp P
+&kp A        &kp S   &mt LSHFT D  &kp F       &gmt LALT G      &mkp MB3     &mkp MB4     &gmt LALT H        &mkp MB1  &lt 2 K    &kp L    &mt LCTRL J
+&gmt LGUI Z  &kp X   &kp C        &kp V       &kp B            &kp F6       &mkp MB5     &kp N              &kp M     &kp COMMA  &kp DOT  &gmt LGUI MINUS
+&l0_int5     &tog 2  &tog 1       &lt 1 BSPC  &mt LCTRL SPACE  &lt 2 ENTER  &lt 2 K_APP  &mt_mkp LSHFT MB2                                &l0_int4
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
         layer_1 {
             bindings = <
-&kp KP_SLASH  &kp N7  &kp N8        &kp N9  &kp KP_ASTERISK                  &kp LS(N7)  &kp LS(N2)  &kp RBKT       &kp BSLH     &kp LS(MINUS)
-&kp N0        &kp N4  &mt LSHFT N5  &kp N6  &kp KP_MINUS     &trans  &trans  &kp LS(N6)  &trans      &lt 2 LS(N8)   &kp LS(N9)   &kp SLASH
-&kp KP_DOT    &kp N1  &kp N2        &kp N3  &kp KP_PLUS      &trans  &trans  &kp SQT     &kp SEMI    &kp LS(COMMA)  &kp LS(DOT)  &kp LS(INT1)
-&trans        &trans  &trans        &trans  &trans           &trans  &trans  &trans                                              &trans
+&kp KP_SLASH  &kp N7  &kp N8            &kp N9  &kp KP_ASTERISK                  &kp LS(N7)  &kp LS(N2)  &kp RBKT       &kp BSLH     &kp LS(MINUS)
+&kp N0        &kp N4  &mt LS(LCTRL) N5  &kp N6  &kp KP_MINUS     &trans  &trans  &kp LS(N6)  &trans      &lt 2 LS(N8)   &kp LS(N9)   &kp SLASH
+&kp KP_DOT    &kp N1  &kp N2            &kp N3  &kp KP_PLUS      &trans  &trans  &kp SQT     &kp SEMI    &kp LS(COMMA)  &kp LS(DOT)  &kp LS(INT1)
+&trans        &trans  &trans            &trans  &trans           &trans  &trans  &trans                                              &trans
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
 
         layer_2 {
             bindings = <
-&kp LA(F4)  &kp HOME   &kp UP    &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME   &kp UP    &kp END    &kp LA(F4)
-&kp LC(T)   &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(TAB)       &trans  &none   &kp LC(TAB)       &kp LEFT   &kp DOWN  &kp RIGHT  &kp LC(T)
-&kp LC(W)   &kp PG_UP  &kp F2    &kp PG_DN  &kp LS(LG(LEFT))  &trans  &none   &kp LS(LG(LEFT))  &kp PG_UP  &kp F2    &kp PG_DN  &kp LC(W) 
-&kp ESC     &trans     &trans    &trans     &trans            &trans  &trans  &trans                                            &kp GRAVE
+&kp LA(F4)       &kp HOME   &kp UP    &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME   &kp UP    &kp END    &kp LA(F4)
+&mt LSHFT ENT    &kp LEFT   &kp DOWN  &kp RIGHT  &kp DEL           &trans  &trans  &kp DEL           &kp LEFT   &kp DOWN  &kp RIGHT  &mt LSHFT ENT
+&gmt LGUI K_APP  &kp PG_UP  &kp F2    &kp PG_DN  &kp LS(LG(LEFT))  &trans  &trans  &kp LS(LG(LEFT))  &kp PG_UP  &kp F2    &kp PG_DN  &gmt LGUI K_APP
+&kp ESC          &trans     &trans    &trans     &trans            &trans  &trans  &trans                                            &kp GRAVE
+            >;
+            sensor-bindings = <&encoder_msc_down_up>;
+        };
+
+        layer_3 {
+            bindings = <
+&none  &none  &none  &none  &none                &none  &none      &none  &none  &none  
+&none  &none  &none  &none  &none  &none  &none  &none  &kp LCTRL  &none  &none  &none  
+&none  &none  &none  &none  &none  &none  &none  &none  &none      &none  &none  &none  
+&none  &none  &none  &none  &none  &none  &none  &none                           &none  
             >;
             sensor-bindings = <&encoder_msc_down_up>;
         };
