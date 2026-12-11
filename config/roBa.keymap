@@ -155,7 +155,7 @@
         layer_2 {
             bindings = <
 &kp LA(F4)       &kp HOME   &kp UP    &kp END    &kp LA(UP)                        &kp LA(UP)        &kp HOME   &kp UP    &kp END    &kp LA(F4)
-&mt LSHFT ENT    &kp LEFT   &kp DOWN  &kp RIGHT  &kp DEL           &trans  &trans  &kp DEL           &kp LEFT   &kp DOWN  &kp RIGHT  &mt LSHFT ENT
+&mt LSHFT ENTER  &kp LEFT   &kp DOWN  &kp RIGHT  &kp DEL           &trans  &trans  &kp DEL           &kp LEFT   &kp DOWN  &kp RIGHT  &mt LSHFT ENTER
 &gmt LGUI K_APP  &kp PG_UP  &kp F2    &kp PG_DN  &kp LS(LG(LEFT))  &trans  &trans  &kp LS(LG(LEFT))  &kp PG_UP  &kp F2    &kp PG_DN  &gmt LGUI K_APP
 &kp ESC          &trans     &trans    &trans     &trans            &trans  &trans  &trans                                            &kp GRAVE
             >;
